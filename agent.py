@@ -1,16 +1,11 @@
-
-import json
-import os
-from openai import OpenAI
+from google import genai
+from google.genai import types
 from tools import reschedule
 
-# Uses GitHub Models by default (set GITHUB_TOKEN in your environment)
-client = OpenAI(
-    base_url="https://models.inference.ai.azure.com",
-    api_key=os.environ["GITHUB_TOKEN"],
-)
+# Automatically reads the GEMINI_API_KEY environment variable
+client = genai.Client()
 
-MODEL_NAME = "gpt-4o-mini"
+MODEL_NAME = "gemini-3.8-flash"
 
 SYSTEM_PROMPT = """
 You are a Production Scheduling Assistant.
@@ -34,71 +29,19 @@ Otherwise, summarize which work orders moved, their new completion times, and fl
 missed customer due dates.
 """
 
-TOOL_DEFINITIONS = [
-    {
-        "type": "function",
-        "function": {
-            "name": "reschedule",
-            "description": "Alters the weekly production schedule around a machine downtime window using priority ranking and saves a revised CSV.",
-            "parameters": {
-                "type": "object",
-                "properties": {
-                    "machine_id": {
-                        "type": "string",
-                        "description": "Machine ID from MCH-01 to MCH-08 (e.g., 'MCH-01').",
-                    },
-                    "downtime_start": {
-                        "type": "string",
-                        "description": "Outage start time in 'YYYY-MM-DD HH:MM' format.",
-                    },
-                    "downtime_duration_min": {
-                        "type": "integer",
-                        "description": "Length of the machine outage in minutes (must be > 0).",
-                    },
-                },
-                "required": ["machine_id", "downtime_start", "downtime_duration_min"],
-            },
-        },
-    }
-]
 
-
-def run_agent(user_message: str):
-    messages = [
-        {"role": "system", "content": SYSTEM_PROMPT},
-        {"role": "user", "content": user_message},
-    ]
-
-    response = client.chat.completions.create(
+def run_agent(user_message: str) -> str:
+    # Passing `reschedule` directly enables automatic function calling:
+    # Gemini extracts the arguments, runs tools.reschedule(), and summarizes the result.
+    response = client.models.generate_content(
         model=MODEL_NAME,
-        messages=messages,
-        tools=TOOL_DEFINITIONS,
-        tool_choice="auto",
+        contents=user_message,
+        config=types.GenerateContentConfig(
+            system_instruction=SYSTEM_PROMPT,
+            tools=[reschedule],
+        ),
     )
-
-    assistant_msg = response.choices[0].message
-    messages.append(assistant_msg)
-
-    # Execute tool if the model requested it
-    if assistant_msg.tool_calls:
-        for tool_call in assistant_msg.tool_calls:
-            if tool_call.function.name == "reschedule":
-                args = json.loads(tool_call.function.arguments)
-                result = reschedule(**args)
-                messages.append({
-                    "role": "tool",
-                    "tool_call_id": tool_call.id,
-                    "content": json.dumps(result) if isinstance(result, dict) else str(result),
-                })
-
-        # Get final natural-language summary from the agent
-        final_response = client.chat.completions.create(
-            model=MODEL_NAME,
-            messages=messages,
-        )
-        return final_response.choices[0].message.content
-
-    return assistant_msg.content
+    return response.text
 
 
 if __name__ == "__main__":

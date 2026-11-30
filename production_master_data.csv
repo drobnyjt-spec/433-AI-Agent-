@@ -1,0 +1,17 @@
+product_id,product_name,step_sequence,machine_id,station_name,setup_time_min,cycle_time_per_unit_min,standard_batch_size,standard_batch_duration_min,total_product_unit_cycle_min,total_product_std_batch_lead_time_min,operators_required,machine_hourly_cost_usd,is_shared_bottleneck,eligible_customer_ids,eligible_customer_names
+PROD-A,Hydraulic Valve Housing,1,MCH-01,5-Axis CNC Mill,20,8,15,140,27,470,1,145.0,Yes,CUST-01;CUST-03,Apex Heavy Equipment;Vanguard Industrial Systems
+PROD-A,Hydraulic Valve Housing,2,MCH-02,Automated Deburring Cell,10,4,15,70,27,470,1,75.0,No,CUST-01;CUST-03,Apex Heavy Equipment;Vanguard Industrial Systems
+PROD-A,Hydraulic Valve Housing,3,MCH-04,Sub-Assembly Bench A,15,6,15,105,27,470,2,85.0,No,CUST-01;CUST-03,Apex Heavy Equipment;Vanguard Industrial Systems
+PROD-A,Hydraulic Valve Housing,4,MCH-05,Torque & Seal Station,10,5,15,85,27,470,1,90.0,No,CUST-01;CUST-03,Apex Heavy Equipment;Vanguard Industrial Systems
+PROD-A,Hydraulic Valve Housing,5,MCH-06,Final Inspection & Pack,10,4,15,70,27,470,1,70.0,No,CUST-01;CUST-03,Apex Heavy Equipment;Vanguard Industrial Systems
+PROD-B,Drive Shaft Coupling,1,MCH-01,5-Axis CNC Mill,25,7,15,130,31,550,1,145.0,Yes,CUST-01;CUST-03,Apex Heavy Equipment;Vanguard Industrial Systems
+PROD-B,Drive Shaft Coupling,2,MCH-02,Automated Deburring Cell,10,4,15,70,31,550,1,75.0,No,CUST-01;CUST-03,Apex Heavy Equipment;Vanguard Industrial Systems
+PROD-B,Drive Shaft Coupling,3,MCH-03,CNC Turning Lathe,20,9,15,155,31,550,1,125.0,Yes,CUST-01;CUST-03,Apex Heavy Equipment;Vanguard Industrial Systems
+PROD-B,Drive Shaft Coupling,4,MCH-07,Precision Fit & Press Cell,15,6,15,105,31,550,2,105.0,No,CUST-01;CUST-03,Apex Heavy Equipment;Vanguard Industrial Systems
+PROD-B,Drive Shaft Coupling,5,MCH-08,Dynamic Balance & Test Rig,15,5,15,90,31,550,1,115.0,No,CUST-01;CUST-03,Apex Heavy Equipment;Vanguard Industrial Systems
+PROD-C,Actuator Piston Assembly,1,MCH-03,CNC Turning Lathe,20,10,12,140,41,587,1,125.0,Yes,CUST-02;CUST-03,Meridian Aerospace;Vanguard Industrial Systems
+PROD-C,Actuator Piston Assembly,2,MCH-07,Precision Fit & Press Cell,15,7,12,99,41,587,2,105.0,No,CUST-02;CUST-03,Meridian Aerospace;Vanguard Industrial Systems
+PROD-C,Actuator Piston Assembly,3,MCH-01,5-Axis CNC Mill,25,9,12,133,41,587,1,145.0,Yes,CUST-02;CUST-03,Meridian Aerospace;Vanguard Industrial Systems
+PROD-C,Actuator Piston Assembly,4,MCH-04,Sub-Assembly Bench A,15,6,12,87,41,587,2,85.0,No,CUST-02;CUST-03,Meridian Aerospace;Vanguard Industrial Systems
+PROD-C,Actuator Piston Assembly,5,MCH-05,Torque & Seal Station,10,5,12,70,41,587,1,90.0,No,CUST-02;CUST-03,Meridian Aerospace;Vanguard Industrial Systems
+PROD-C,Actuator Piston Assembly,6,MCH-06,Final Inspection & Pack,10,4,12,58,41,587,1,70.0,No,CUST-02;CUST-03,Meridian Aerospace;Vanguard Industrial Systems
